@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Campaign Redirect</title></head>
+<body>
+  <p>Redirecting to your offer...</p>
+  <script>
+    // This simulates a marketing redirect script, like the one that fires
+    // when someone clicks a CTA button in a campaign email.
+    const params = new URLSearchParams(window.location.search);
+    const newParams = new URLSearchParams();
+
+    newParams.set('utm_source', params.get('utm_source') || '');
+    newParams.set('utm_medium', params.get('utm_medium') || '');
+    newParams.set('utm_campaign', params.get('utm_campaign') || '');
+
+    // BUG: utm_content never gets carried over to the new URL.
+    // This is exactly the kind of silent attribution loss that breaks
+    // campaign reporting in production. To fix it, uncomment the line below:
+    newParams.set('utm_content', params.get('utm_content') || '');
+
+    window.location.href = 'landing-page.html?' + newParams.toString();
+  </script>
+</body>
+</html>

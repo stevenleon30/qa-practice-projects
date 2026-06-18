@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Async Loader Demo</title></head>
+<body>
+  <button id="loadBtn">Load Offer Details</button>
+  <div id="result"></div>
+
+  <script>
+    // Simulates a real network call or slow API response.
+    // This 1.5 second delay is what makes naive tests flaky.
+    document.getElementById('loadBtn').addEventListener('click', () => {
+      setTimeout(() => {
+        document.getElementById('result').textContent = 'Offer Details Loaded';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

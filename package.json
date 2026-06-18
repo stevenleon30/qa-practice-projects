@@ -1,0 +1,19 @@
+{
+  "name": "qa-practice-projects",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small self-contained Playwright projects that reproduce real QA bug patterns: UTM loss, missing disclosure text, and flaky tests.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:utm": "playwright test tests/utm-redirect.spec.ts",
+    "test:disclosure": "playwright test tests/disclosure-check.spec.ts",
+    "test:flaky": "playwright test tests/flaky-fix.spec.ts",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}
